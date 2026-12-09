@@ -45,8 +45,8 @@ int readInt(const string& prompt, int minVal, int maxVal) {
             clearInput();
             return value;
         }
-        cout << "Îøèáêà. Ââåäèòå ÷èñëî îò " << minVal
-             << " äî " << maxVal << ".\n";
+        cout << "ÐžÑˆÐ¸Ð±ÐºÐ°. Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‡Ð¸ÑÐ»Ð¾ Ð¾Ñ‚ " << minVal
+             << " Ð´Ð¾ " << maxVal << ".\n";
         clearInput();
     }
 }
@@ -57,7 +57,7 @@ string readLine(const string& prompt) {
         cout << prompt;
         getline(cin, s);
         if (!s.empty()) return s;
-        cout << "Ïîëå íå ìîæåò áûòü ïóñòûì.\n";
+        cout << "ÐŸÐ¾Ð»Ðµ Ð½Ðµ Ð¼Ð¾Ð¶ÐµÑ‚ Ð±Ñ‹Ñ‚ÑŒ Ð¿ÑƒÑÑ‚Ñ‹Ð¼.\n";
     }
 }
 
@@ -84,7 +84,7 @@ void loadFromFile() {
 
         if (p1 == string::npos || p2 == string::npos ||
             p3 == string::npos || p4 == string::npos) {
-            cout << "Ïðîïóùåíà áèòàÿ ñòðîêà " << lineNo << " â ôàéëå.\n";
+            cout << "ÐŸÑ€Ð¾Ð¿ÑƒÑ‰ÐµÐ½Ð° Ð±Ð¸Ñ‚Ð°Ñ ÑÑ‚Ñ€Ð¾ÐºÐ° " << lineNo << " Ð² Ñ„Ð°Ð¹Ð»Ðµ.\n";
             continue;
         }
 
@@ -98,13 +98,13 @@ void loadFromFile() {
 
             if (p.birthYear < 1900 || p.birthYear > 2026 ||
                 p.place < 1 || p.place > 100) {
-                cout << "Ïðîïóùåíà ñòðîêà " << lineNo << ": íåâåðíûå äàííûå.\n";
+                cout << "ÐŸÑ€Ð¾Ð¿ÑƒÑ‰ÐµÐ½Ð° ÑÑ‚Ñ€Ð¾ÐºÐ° " << lineNo << ": Ð½ÐµÐ²ÐµÑ€Ð½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ.\n";
                 continue;
             }
             participants.push_back(p);
         }
         catch (...) {
-            cout << "Ïðîïóùåíà ñòðîêà " << lineNo << ": îøèáêà ðàçáîðà.\n";
+            cout << "ÐŸÑ€Ð¾Ð¿ÑƒÑ‰ÐµÐ½Ð° ÑÑ‚Ñ€Ð¾ÐºÐ° " << lineNo << ": Ð¾ÑˆÐ¸Ð±ÐºÐ° Ñ€Ð°Ð·Ð±Ð¾Ñ€Ð°.\n";
         }
     }
     fin.close();
@@ -113,7 +113,7 @@ void loadFromFile() {
 void saveToFile() {
     ofstream fout(FILE_NAME);
     if (!fout.is_open()) {
-        cout << "Íå óäàëîñü ñîõðàíèòü ôàéë.\n";
+        cout << "ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ñ„Ð°Ð¹Ð».\n";
         return;
     }
     for (const auto& p : participants) {
@@ -133,18 +133,18 @@ void sortParticipants() {
 
 void printHeader() {
     cout << left
-         << setw(4)  << "¹"
-         << setw(25) << "Ô.È.Î."
-         << setw(6)  << "Ãîä"
-         << setw(5)  << "Âîçð"
-         << setw(14) << "Ñòðàíà"
-         << setw(14) << "Èíñòðóìåíò"
-         << setw(6)  << "Ìåñòî" << "\n";
+         << setw(4)  << "â„–"
+         << setw(25) << "Ð¤.Ð˜.Ðž."
+         << setw(6)  << "Ð“Ð¾Ð´"
+         << setw(5)  << "Ð’Ð¾Ð·Ñ€"
+         << setw(14) << "Ð¡Ñ‚Ñ€Ð°Ð½Ð°"
+         << setw(14) << "Ð˜Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚"
+         << setw(6)  << "ÐœÐµÑÑ‚Ð¾" << "\n";
     cout << string(74, '-') << "\n";
 }
 
 void printAll() {
-    if (participants.empty()) { cout << "Ñïèñîê ïóñò.\n"; return; }
+    if (participants.empty()) { cout << "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿ÑƒÑÑ‚.\n"; return; }
     
     sortParticipants();
     saveToFile();
@@ -164,7 +164,7 @@ void printAll() {
 }
 
 void showTop3ByInstrument() {
-    if (participants.empty()) { cout << "Ñïèñîê ïóñò.\n"; return; }
+    if (participants.empty()) { cout << "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿ÑƒÑÑ‚.\n"; return; }
 
     vector<string> instruments;
     for (const auto& p : participants) {
@@ -174,7 +174,7 @@ void showTop3ByInstrument() {
     }
 
     for (const string& instr : instruments) {
-        cout << "\nÈíñòðóìåíò: " << instr << "\n";
+        cout << "\nÐ˜Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚: " << instr << "\n";
         printHeader();
 
         vector<Participant> winners;
@@ -188,7 +188,7 @@ void showTop3ByInstrument() {
              });
 
         if (winners.empty()) {
-            cout << "  íåò ïðèç¸ðîâ\n";
+            cout << "  Ð½ÐµÑ‚ Ð¿Ñ€Ð¸Ð·Ñ‘Ñ€Ð¾Ð²\n";
         } else {
             int num = 1;
             for (const auto& p : winners) {
@@ -206,7 +206,7 @@ void showTop3ByInstrument() {
 }
 
 void showYoungWinners() {
-    if (participants.empty()) { cout << "Ñïèñîê ïóñò.\n"; return; }
+    if (participants.empty()) { cout << "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿ÑƒÑÑ‚.\n"; return; }
 
     vector<Participant> young;
     for (const auto& p : participants) {
@@ -215,7 +215,7 @@ void showYoungWinners() {
     }
 
     if (young.empty()) {
-        cout << "Ïîáåäèòåëåé ìëàäøå 12 ëåò íåò.\n";
+        cout << "ÐŸÐ¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»ÐµÐ¹ Ð¼Ð»Ð°Ð´ÑˆÐµ 12 Ð»ÐµÑ‚ Ð½ÐµÑ‚.\n";
         return;
     }
 
@@ -224,7 +224,7 @@ void showYoungWinners() {
              return a.age() < b.age();
          });
 
-    cout << "\nÏîáåäèòåëè äî 12 ëåò ïî âîçðàñòàíèþ âîçðàñòà\n";
+    cout << "\nÐŸÐ¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»Ð¸ Ð´Ð¾ 12 Ð»ÐµÑ‚ Ð¿Ð¾ Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚Ð°Ð½Ð¸ÑŽ Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚Ð°\n";
     printHeader();
     int num = 1;
     for (const auto& p : young) {
@@ -250,40 +250,40 @@ bool isDuplicate(const Participant& p) {
 
 void addParticipant() {
     Participant p;
-    p.fio        = readLine("Ô.È.Î.: ");
-    p.birthYear  = readInt("Ãîä ðîæäåíèÿ (1900-2026): ", 1900, 2026);
-    p.country    = readLine("Ñòðàíà: ");
-    p.instrument = readLine("Èíñòðóìåíò: ");
-    p.place      = readInt("Çàíÿòîå ìåñòî (1-100): ", 1, 100);
+    p.fio        = readLine("Ð¤.Ð˜.Ðž.: ");
+    p.birthYear  = readInt("Ð“Ð¾Ð´ Ñ€Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ (1900-2026): ", 1900, 2026);
+    p.country    = readLine("Ð¡Ñ‚Ñ€Ð°Ð½Ð°: ");
+    p.instrument = readLine("Ð˜Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚: ");
+    p.place      = readInt("Ð—Ð°Ð½ÑÑ‚Ð¾Ðµ Ð¼ÐµÑÑ‚Ð¾ (1-100): ", 1, 100);
 
     if (isDuplicate(p)) {
-        cout << "Òàêîé ó÷àñòíèê óæå åñòü. Íå äîáàâëåí.\n";
+        cout << "Ð¢Ð°ÐºÐ¾Ð¹ ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸Ðº ÑƒÐ¶Ðµ ÐµÑÑ‚ÑŒ. ÐÐµ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½.\n";
         return;
     }
 
     participants.push_back(p);
     saveToFile();
-    cout << "Çàïèñü äîáàâëåíà è ñîõðàíåíà.\n";
+    cout << "Ð—Ð°Ð¿Ð¸ÑÑŒ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð° Ð¸ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð°.\n";
 }
 
 void deleteParticipant() {
-    if (participants.empty()) { cout << "Ñïèñîê ïóñò.\n"; return; }
+    if (participants.empty()) { cout << "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿ÑƒÑÑ‚.\n"; return; }
     
     sortParticipants();
     printAll();
     
-    int n = readInt("Ââåäèòå íîìåð çàïèñè äëÿ óäàëåíèÿ: ",
+    int n = readInt("Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð½Ð¾Ð¼ÐµÑ€ Ð·Ð°Ð¿Ð¸ÑÐ¸ Ð´Ð»Ñ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ: ",
                     1, (int)participants.size());
     
     participants.erase(participants.begin() + (n - 1));
     saveToFile();
-    cout << "Óäàëåíî.\n";
+    cout << "Ð£Ð´Ð°Ð»ÐµÐ½Ð¾.\n";
 }
 
 int login() {
     string login_, pass;
-    cout << "Ëîãèí: ";  getline(cin, login_);
-    cout << "Ïàðîëü: "; getline(cin, pass);
+    cout << "Ð›Ð¾Ð³Ð¸Ð½: ";  getline(cin, login_);
+    cout << "ÐŸÐ°Ñ€Ð¾Ð»ÑŒ: "; getline(cin, pass);
 
     if (login_ == "admin" && pass == "admin123") return 1;
     if (login_ == "user"  && pass == "user123")  return 2;
@@ -293,21 +293,21 @@ int login() {
 void adminMenu() {
     int choice;
     do {
-        cout << "\nÌÅÍÞ ÀÄÌÈÍÈÑÒÐÀÒÎÐÀ\n"
-             << "1. Ïîêàçàòü âñåõ ó÷àñòíèêîâ\n"
-             << "2. Äîáàâèòü ó÷àñòíèêà\n"
-             << "3. Óäàëèòü ó÷àñòíèêà\n"
-             << "4. Îò÷¸ò: òîï-3 ïî èíñòðóìåíòàì\n"
-             << "5. Îò÷¸ò: ìîëîäûå ïîáåäèòåëè äî 12\n"
-             << "0. Âûõîä\n";
-        choice = readInt("Âûáîð: ", 0, 5);
+        cout << "\nÐœÐ•ÐÐ® ÐÐ”ÐœÐ˜ÐÐ˜Ð¡Ð¢Ð ÐÐ¢ÐžÐ Ð\n"
+             << "1. ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð²ÑÐµÑ… ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ¾Ð²\n"
+             << "2. Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ°\n"
+             << "3. Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ°\n"
+             << "4. ÐžÑ‚Ñ‡Ñ‘Ñ‚: Ñ‚Ð¾Ð¿-3 Ð¿Ð¾ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ð°Ð¼\n"
+             << "5. ÐžÑ‚Ñ‡Ñ‘Ñ‚: Ð¼Ð¾Ð»Ð¾Ð´Ñ‹Ðµ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»Ð¸ Ð´Ð¾ 12\n"
+             << "0. Ð’Ñ‹Ñ…Ð¾Ð´\n";
+        choice = readInt("Ð’Ñ‹Ð±Ð¾Ñ€: ", 0, 5);
         switch (choice) {
             case 1: printAll(); break;
             case 2: addParticipant(); break;
             case 3: deleteParticipant(); break;
             case 4: showTop3ByInstrument(); break;
             case 5: showYoungWinners(); break;
-            case 0: cout << "Âûõîä.\n"; break;
+            case 0: cout << "Ð’Ñ‹Ñ…Ð¾Ð´.\n"; break;
         }
     } while (choice != 0);
 }
@@ -315,17 +315,17 @@ void adminMenu() {
 void userMenu() {
     int choice;
     do {
-        cout << "\nÌÅÍÞ ÏÎËÜÇÎÂÀÒÅËß\n"
-             << "1. Ïîêàçàòü âñåõ ó÷àñòíèêîâ\n"
-             << "2. Îò÷¸ò: òîï-3 ïî èíñòðóìåíòàì\n"
-             << "3. Îò÷¸ò: ìîëîäûå ïîáåäèòåëè äî 12\n"
-             << "0. Âûõîä\n";
-        choice = readInt("Âûáîð: ", 0, 3);
+        cout << "\nÐœÐ•ÐÐ® ÐŸÐžÐ›Ð¬Ð—ÐžÐ’ÐÐ¢Ð•Ð›Ð¯\n"
+             << "1. ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð²ÑÐµÑ… ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ¾Ð²\n"
+             << "2. ÐžÑ‚Ñ‡Ñ‘Ñ‚: Ñ‚Ð¾Ð¿-3 Ð¿Ð¾ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ð°Ð¼\n"
+             << "3. ÐžÑ‚Ñ‡Ñ‘Ñ‚: Ð¼Ð¾Ð»Ð¾Ð´Ñ‹Ðµ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»Ð¸ Ð´Ð¾ 12\n"
+             << "0. Ð’Ñ‹Ñ…Ð¾Ð´\n";
+        choice = readInt("Ð’Ñ‹Ð±Ð¾Ñ€: ", 0, 3);
         switch (choice) {
             case 1: printAll(); break;
             case 2: showTop3ByInstrument(); break;
             case 3: showYoungWinners(); break;
-            case 0: cout << "Âûõîä.\n"; break;
+            case 0: cout << "Ð’Ñ‹Ñ…Ð¾Ð´.\n"; break;
         }
     } while (choice != 0);
 }
@@ -339,15 +339,15 @@ int main() {
 
     loadFromFile();
 
-    cout << "Ó×¨Ò ÌÓÇÛÊÀËÜÍÎÃÎ ÊÎÍÊÓÐÑÀ\n";
+    cout << "Ð£Ð§ÐÐ¢ ÐœÐ£Ð—Ð«ÐšÐÐ›Ð¬ÐÐžÐ“Ðž ÐšÐžÐÐšÐ£Ð Ð¡Ð\n";
     int role = login();
 
     if (role == 0) {
-        cout << "Íåâåðíûé ëîãèí èëè ïàðîëü. Äîñòóï çàêðûò.\n";
+        cout << "ÐÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ Ð»Ð¾Ð³Ð¸Ð½ Ð¸Ð»Ð¸ Ð¿Ð°Ñ€Ð¾Ð»ÑŒ. Ð”Ð¾ÑÑ‚ÑƒÐ¿ Ð·Ð°ÐºÑ€Ñ‹Ñ‚.\n";
         return 0;
     }
-    cout << (role == 1 ? "Âû âîøëè êàê ÀÄÌÈÍÈÑÒÐÀÒÎÐ.\n"
-                       : "Âû âîøëè êàê ÏÎËÜÇÎÂÀÒÅËÜ.\n");
+    cout << (role == 1 ? "Ð’Ñ‹ Ð²Ð¾ÑˆÐ»Ð¸ ÐºÐ°Ðº ÐÐ”ÐœÐ˜ÐÐ˜Ð¡Ð¢Ð ÐÐ¢ÐžÐ .\n"
+                       : "Ð’Ñ‹ Ð²Ð¾ÑˆÐ»Ð¸ ÐºÐ°Ðº ÐŸÐžÐ›Ð¬Ð—ÐžÐ’ÐÐ¢Ð•Ð›Ð¬.\n");
 
     if (role == 1) adminMenu();
     else           userMenu();
